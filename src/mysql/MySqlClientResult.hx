@@ -27,12 +27,12 @@ class MySqlClientResult extends Finalizable {
         super.finalize();
     }
 
-    private var _nativeResult:RawPointer<MySqlRes> = null;
-    private var nativeResult(get, set):RawPointer<MySqlRes>;
-    private function get_nativeResult():RawPointer<MySqlRes> {
+    private var _nativeResult:Pointer<MySqlRes> = null;
+    private var nativeResult(get, set):Pointer<MySqlRes>;
+    private function get_nativeResult():Pointer<MySqlRes> {
         return _nativeResult;
     }
-    private function set_nativeResult(value:RawPointer<MySqlRes>):RawPointer<MySqlRes> {
+    private function set_nativeResult(value:Pointer<MySqlRes>):Pointer<MySqlRes> {
         _nativeResult = value;
         populateCache();
         return value;
@@ -47,11 +47,11 @@ class MySqlClientResult extends Finalizable {
             return;
         }
 
-        _rowCount = RawMySqlClient.num_rows(_nativeResult);
+        _rowCount = RawMySqlClient.num_rows(_nativeResult.raw);
 
-        var fieldCount = RawMySqlClient.num_fields(_nativeResult);
+        var fieldCount = RawMySqlClient.num_fields(_nativeResult.raw);
         for (i in 0...fieldCount) {
-            var field = RawMySqlClient.fetch_field_direct(_nativeResult, i);
+            var field = RawMySqlClient.fetch_field_direct(_nativeResult.raw, i);
             var fieldPointer:Pointer<MySqlField> = Pointer.fromRaw(field);
 
             fieldNames.push(fieldPointer.ptr.name);
@@ -67,7 +67,7 @@ class MySqlClientResult extends Finalizable {
     @:noCompletion
     public function iterator():MySqlResultDataIterator {
         var it = new MySqlResultDataIterator();
-        @:privateAccess it._nativeResult = _nativeResult;
+        @:privateAccess it._nativeResult = _nativeResult.raw;
         @:privateAccess it._fieldTypes = fieldTypes;
         @:privateAccess it._fieldCount = fieldTypes.length;
         return it;
@@ -75,7 +75,7 @@ class MySqlClientResult extends Finalizable {
 
     public function free() {
         if (_nativeResult != null) {
-            RawMySqlClient.free_result(_nativeResult);
+            RawMySqlClient.free_result(_nativeResult.raw);
             _nativeResult = null;
         }
     }

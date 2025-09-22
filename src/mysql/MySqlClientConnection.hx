@@ -65,7 +65,7 @@ class MySqlClientConnection extends Finalizable {
         }
         var nativeResult = RawMySqlClient.store_result(_handle);
         var result = new MySqlClientResult();
-        @:privateAccess result.nativeResult = nativeResult;
+        @:privateAccess result.nativeResult = Pointer.fromRaw(nativeResult);
         return result;
     }
 
