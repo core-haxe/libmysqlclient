@@ -11,7 +11,6 @@ import haxe.io.BytesData;
 import haxe.io.Bytes;
 import cpp.NativeArray;
 
-@:unreflective
 class MySqlClientResult extends Finalizable {
     public var fieldNames:Array<String> = [];
     public var fieldTypes:Array<Int> = [];
@@ -81,7 +80,6 @@ class MySqlClientResult extends Finalizable {
     }
 }
 
-@:unreflective
 private class MySqlResultDataIterator {
     private var _nativeResult:RawPointer<MySqlRes> = null;
     private var _fieldTypes:Array<Int> = [];
