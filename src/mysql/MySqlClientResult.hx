@@ -132,10 +132,12 @@ private class MySqlResultDataIterator {
                 value = new String(rawData);
             } else if (type == MySqlFieldType.JSON) {
                 value = haxe.Json.parse(new String(rawData));
+            } else if (type == MySqlFieldType.TINY) {
+                value = Std.parseInt(rawData);
             } else if (type == MySqlFieldType.LONG) {
                 value = Std.parseInt(rawData);
             } else if (type == MySqlFieldType.LONGLONG) {
-                value = Std.parseInt(rawData);
+                value = haxe.Int64.parseString(new String(rawData));
             } else if (type == MySqlFieldType.DATETIME) {
                 value = new String(rawData); // TODO: proper date time
             } else if (type == MySqlFieldType.TIMESTAMP) {
@@ -188,10 +190,12 @@ private class MySqlResultDataIterator {
                 value = new String(rawData);
             } else if (type == MySqlFieldType.JSON) {
                 value = haxe.Json.parse(new String(rawData));
+            } else if (type == MySqlFieldType.TINY) {
+                value = Std.parseInt(rawData);
             } else if (type == MySqlFieldType.LONG) {
                 value = Std.parseInt(rawData);
             } else if (type == MySqlFieldType.LONGLONG) {
-                value = Std.parseInt(rawData);
+                value = haxe.Int64.parseString(new String(rawData));
             } else if (type == MySqlFieldType.DATETIME) {
                 value = new String(rawData); // TODO: proper date time
             } else if (type == MySqlFieldType.TIMESTAMP) {
